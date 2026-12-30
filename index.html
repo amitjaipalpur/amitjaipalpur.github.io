@@ -3,100 +3,412 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#081426">
+<meta name="description" content="Amit Verma - Finance, FP&A and Financial Analysis Portfolio">
 <title>Amit Verma | Finance Portfolio</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Arial,sans-serif;background:#f5f7fb;color:#18243a;line-height:1.7}
-header{background:#101c32;color:white;padding:20px 8%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap}
-header a{color:white;text-decoration:none;margin:8px;font-size:14px}
-.hero{background:#101c32;color:white;padding:85px 8%;text-align:center}
-.hero h1{font-size:42px;margin:15px 0}
-.hero p{color:#c5d2e5}
-.tag{color:#73c9f3;font-weight:bold;letter-spacing:2px}
-.btn{display:inline-block;margin-top:25px;padding:12px 25px;background:#2696ce;color:white;text-decoration:none;border-radius:7px}
-section{padding:55px 9%;max-width:1100px;margin:auto}
-h2{font-size:27px;margin-bottom:20px;color:#17365d}
-.card{background:white;padding:24px;border-radius:12px;margin:15px 0;box-shadow:0 3px 15px #0000000b}
-.card p{margin-bottom:12px}
-.card p:last-child{margin-bottom:0}
-.skills{display:flex;gap:12px;flex-wrap:wrap}
-.skills span{background:#e1f1fa;color:#14527a;padding:9px 16px;border-radius:20px;font-size:14px;font-weight:bold}
-footer{background:#101c32;color:white;text-align:center;padding:25px}
+:root {
+  --bg:#081426;
+  --surface:rgba(255,255,255,.075);
+  --surface2:rgba(255,255,255,.12);
+  --text:#f5f8ff;
+  --muted:#aebdd3;
+  --accent:#36c8f2;
+  --border:rgba(255,255,255,.15);
+  --shadow:0 20px 60px rgba(0,0,0,.2);
+}
+body.light {
+  --bg:#f1f6fc;
+  --surface:rgba(255,255,255,.75);
+  --surface2:rgba(255,255,255,.95);
+  --text:#13243c;
+  --muted:#596b83;
+  --accent:#078fc2;
+  --border:rgba(20,50,90,.13);
+  --shadow:0 20px 50px rgba(30,60,100,.09);
+}
+* {box-sizing:border-box;margin:0;padding:0}
+html {scroll-behavior:smooth;scroll-padding-top:90px}
+body {
+  font-family:Inter,Arial,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.7;
+  transition:background .3s,color .3s;
+  overflow-x:hidden;
+}
+a {color:inherit;text-decoration:none}
+button {font:inherit;cursor:pointer}
+.container {width:min(1120px,90%);margin:auto}
+
+/* Liquid background */
+.ambient {
+  position:fixed;inset:0;z-index:-1;overflow:hidden;
+  pointer-events:none;
+}
+.blob {
+  position:absolute;width:380px;height:380px;
+  border-radius:50%;filter:blur(90px);opacity:.2;
+  background:#08b9ef;
+  animation:float 12s ease-in-out infinite alternate;
+}
+.blob.one {top:5%;left:-150px}
+.blob.two {top:50%;right:-180px;background:#7659ff;animation-delay:-5s}
+.blob.three {bottom:-250px;left:35%;background:#00c9a7;animation-delay:-8s}
+@keyframes float {
+  from {transform:translate(0,0) scale(1)}
+  to {transform:translate(70px,-50px) scale(1.25)}
+}
+
+/* Navigation */
+header {
+  position:sticky;top:0;z-index:50;
+  background:var(--bg);
+  background:color-mix(in srgb,var(--bg) 78%,transparent);
+  backdrop-filter:blur(22px);
+  border-bottom:1px solid var(--border);
+}
+.nav {
+  min-height:76px;display:flex;align-items:center;
+  justify-content:flex-end;gap:28px;
+}
+.navlinks {display:flex;align-items:center;gap:27px}
+.navlinks a {font-size:14px;color:var(--muted);transition:.2s}
+.navlinks a:hover {color:var(--accent)}
+.theme {
+  width:43px;height:43px;border:1px solid var(--border);
+  border-radius:50%;background:var(--surface);
+  color:var(--text);font-size:20px;
+}
+.menu {display:none;background:none;color:var(--text);
+  border:0;font-size:26px}
+
+/* Glass components */
+.glass {
+  background:var(--surface);
+  border:1px solid var(--border);
+  backdrop-filter:blur(22px);
+  -webkit-backdrop-filter:blur(22px);
+  border-radius:22px;
+  box-shadow:var(--shadow);
+}
+.hero {min-height:680px;display:grid;place-items:center;text-align:center;padding:100px 0}
+.hero-content {max-width:850px}
+.eyebrow {color:var(--accent);font-weight:700;letter-spacing:3px;font-size:12px}
+h1 {font-size:clamp(42px,8vw,76px);line-height:1.13;margin:22px 0}
+.gradient {
+  background:linear-gradient(100deg,#48d8f4,#8d8aff);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.hero p {color:var(--muted);font-size:clamp(15px,2vw,19px)}
+.actions {display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:32px}
+.btn {
+  display:inline-flex;align-items:center;justify-content:center;
+  padding:13px 23px;border-radius:12px;
+  border:1px solid var(--border);font-weight:600;
+  transition:transform .2s,box-shadow .2s;
+}
+.btn:hover {transform:translateY(-3px);box-shadow:0 10px 30px #00aee533}
+.primary {background:linear-gradient(110deg,#079fcf,#5369ee);color:white;border:0}
+.secondary {background:var(--surface)}
+
+/* Sections */
+section {padding:85px 0}
+.section-title {font-size:clamp(28px,4vw,40px);margin-bottom:12px}
+.section-intro {color:var(--muted);max-width:650px;margin-bottom:30px}
+.grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.card {padding:27px;transition:transform .25s,border-color .25s}
+.card:hover {transform:translateY(-5px);border-color:#36c8f277}
+.card h3 {font-size:20px;margin-bottom:10px}
+.card p {color:var(--muted)}
+.icon {font-size:28px;margin-bottom:13px}
+.skills {display:flex;flex-wrap:wrap;gap:12px}
+.skill {
+  padding:10px 17px;border:1px solid var(--border);
+  background:var(--surface);border-radius:30px;
+  font-size:14px;
+}
+.timeline {display:grid;gap:17px}
+.timeline .card {border-left:3px solid var(--accent)}
+.date {color:var(--accent);font-size:13px;font-weight:700;margin-bottom:7px}
+.project-label {color:var(--accent);font-size:12px;font-weight:700}
+
+/* Updates */
+.updates {text-align:center;padding:42px}
+.updates p {color:var(--muted);margin:12px auto 25px;max-width:600px}
+.embed-placeholder {
+  padding:22px;border:1px dashed var(--border);
+  border-radius:15px;color:var(--muted);
+  max-width:600px;margin:20px auto;
+  font-size:14px;
+}
+#enablePush {margin-top:12px}
+
+/* Footer */
+footer {padding:30px 0;border-top:1px solid var(--border);text-align:center;color:var(--muted);font-size:13px}
+
+/* Mobile */
+@media(max-width:700px) {
+  .nav {min-height:66px;justify-content:space-between;gap:12px}
+  .menu {display:block}
+  .navlinks {
+    display:none;position:absolute;top:66px;left:5%;right:5%;
+    padding:20px;background:var(--bg);
+    border:1px solid var(--border);border-radius:17px;
+    flex-direction:column;align-items:stretch;gap:16px;
+  }
+  .navlinks.open {display:flex}
+  .navlinks a {padding:5px}
+  .hero {min-height:600px;padding:75px 0}
+  section {padding:62px 0}
+  .grid {grid-template-columns:1fr}
+  .card {padding:22px}
+  .updates {padding:28px 17px}
+}
+@media(prefers-reduced-motion:reduce) {
+  *,*::before,*::after {animation:none!important;scroll-behavior:auto!important;transition:none!important}
+}
 </style>
+
+<!-- OneSignal Web Push SDK -->
+<script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
 </head>
+
 <body>
+<div class="ambient">
+  <div class="blob one"></div>
+  <div class="blob two"></div>
+  <div class="blob three"></div>
+</div>
 
 <header>
-<h2 style="color:white">AV.</h2>
-<nav>
-<a href="#about">About</a>
-<a href="#skills">Skills</a>
-<a href="#projects">Projects</a>
-<a href="#contact">Contact</a>
-</nav>
+  <div class="container nav">
+    <button class="menu" id="menuBtn" aria-label="Open menu">☰</button>
+
+    <nav class="navlinks" id="navlinks">
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#experience">Experience</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#updates">Get Updates</a>
+      <a href="#contact">Contact</a>
+    </nav>
+
+    <button class="theme" id="themeBtn" aria-label="Toggle dark and light mode">☀</button>
+  </div>
 </header>
 
-<div class="hero">
-<p class="tag">WELCOME TO MY PORTFOLIO</p>
-<h1>Hello, I'm Amit Verma</h1>
-<h3>FP&A Professional</h3>
-<p>Financial Analysis | Budgeting & Controlling | SAP S/4HANA | Automation</p>
-<a class="btn" href="#about">Explore My Profile</a>
-</div>
+<main>
+<div class="container">
+  <section class="hero" id="home">
+    <div class="hero-content">
+      <div class="eyebrow">WELCOME TO MY DIGITAL SPACE</div>
+      <h1>Hello, I'm <span class="gradient">Amit Verma</span></h1>
+      <h2>Finance & FP&A Professional</h2>
+      <p style="margin-top:15px">
+        Financial Planning & Analysis · Accounting · Excel · SAP S/4HANA
+      </p>
+      <div class="actions">
+        <a href="#about" class="btn primary">Explore My Profile ↗</a>
+        <a href="#projects" class="btn secondary">View Projects</a>
+      </div>
+    </div>
+  </section>
 
-<section id="about">
-<h2>About Me</h2>
-<div class="card">
-<p>I am an <strong>MBA in Finance</strong> graduate from <strong>SRM Business School, Lucknow</strong>, with a strong academic foundation in Mathematics. I specialize in <strong>Financial Planning & Analysis (FP&A)</strong>, focusing on financial analysis, budgeting, and cost controlling to support data-driven business decisions.</p>
-<p>I bring hands-on proficiency in <strong>SAP S/4HANA</strong> for financial data handling and operational tracking, alongside advanced capabilities in <strong>Google Sheets</strong> and <strong>Microsoft Office</strong> (Excel, Word, PowerPoint) for MIS reporting, variance analysis, and structured financial modeling.</p>
-<p>To improve efficiency and reduce manual work, I also leverage <strong>AI-assisted JavaScript and Google Apps Script</strong> to build automated reporting templates, dynamic workflows, and streamlined spreadsheet tools that turn raw financial data into actionable insights.</p>
-</div>
-</section>
+  <section id="about">
+    <div class="eyebrow">INTRODUCTION</div>
+    <h2 class="section-title">About Me</h2>
+    <p class="section-intro">A little about my education, interests and professional journey.</p>
+    <div class="glass card">
+      <p>
+        I am an MBA Finance graduate with an academic background in Mathematics.
+        I am developing my career in Financial Planning & Analysis, accounting
+        and business performance analysis.
+      </p>
+      <p style="margin-top:14px">
+        My interests include financial reporting, budgeting, cost controlling,
+        data analysis and learning enterprise systems such as SAP S/4HANA.
+      </p>
+    </div>
+  </section>
 
-<section id="skills">
-<h2>My Skills & Tools</h2>
-<div class="card">
-<div class="skills">
-<span>SAP S/4HANA</span>
-<span>Financial Analysis</span>
-<span>Budgeting & Controlling</span>
-<span>Google Sheets</span>
-<span>MS Office (Excel)</span>
-<span>AI-Assisted JavaScript / Apps Script</span>
-<span>MIS Reporting</span>
-<span>Variance Analysis</span>
-</div>
-</div>
-</section>
+  <section id="experience">
+    <div class="eyebrow">MY JOURNEY</div>
+    <h2 class="section-title">Experience & Education</h2>
+    <div class="timeline">
+      <div class="glass card">
+        <div class="date">PROFESSIONAL EXPERIENCE</div>
+        <h3>Apprentice Account Assistant – FP&A</h3>
+        <p>Aarti Industries Ltd.</p>
+        <p>Exposure to finance, accounting and financial planning activities.</p>
+      </div>
+      <div class="glass card">
+        <div class="date">EDUCATION</div>
+        <h3>MBA – Finance</h3>
+        <p>Postgraduate qualification in Finance.</p>
+      </div>
+      <div class="glass card">
+        <div class="date">EDUCATION</div>
+        <h3>B.A. – Mathematics</h3>
+        <p>Academic foundation in Mathematics.</p>
+      </div>
+    </div>
+  </section>
 
-<section id="projects">
-<h2>My Projects</h2>
-<div class="card">
-<h3>Financial Analysis</h3>
-<p>Developing practical financial analysis and reporting projects.</p>
-</div>
-<div class="card">
-<h3>MIS Reporting</h3>
-<p>Building automated data management, Excel/Sheets reporting, and business performance dashboards.</p>
-</div>
-<div class="card">
-<h3>Budgeting & Cost Analysis</h3>
-<p>Working on practical budgeting, target vs. actual tracking, and cost controlling models.</p>
-</div>
-</section>
+  <section id="skills">
+    <div class="eyebrow">WHAT I AM LEARNING</div>
+    <h2 class="section-title">Skills & Expertise</h2>
+    <p class="section-intro">My current skills and areas of professional development.</p>
+    <div class="glass card">
+      <div class="skills">
+        <span class="skill">Microsoft Excel</span>
+        <span class="skill">Financial Analysis</span>
+        <span class="skill">Accounting</span>
+        <span class="skill">FP&A</span>
+        <span class="skill">MIS Reporting</span>
+        <span class="skill">SAP S/4HANA – Learning</span>
+        <span class="skill">Budgeting</span>
+        <span class="skill">Cost Controlling</span>
+        <span class="skill">Data Analysis</span>
+      </div>
+    </div>
+  </section>
 
-<section id="contact">
-<h2>Contact Me</h2>
-<div class="card">
-<p>Interested in finance, FP&A, accounting, and analytical opportunities.</p>
-<p>LinkedIn and email details will be added here.</p>
+  <section id="projects">
+    <div class="eyebrow">MY WORK</div>
+    <h2 class="section-title">Projects & Practice</h2>
+    <p class="section-intro">A collection of practical work and learning projects.</p>
+    <div class="grid">
+      <article class="glass card">
+        <div class="icon">📊</div>
+        <div class="project-label">EXCEL</div>
+        <h3>Financial Analysis</h3>
+        <p>Practice in financial calculations, analysis and reporting.</p>
+      </article>
+      <article class="glass card">
+        <div class="icon">📈</div>
+        <div class="project-label">REPORTING</div>
+        <h3>MIS Reporting</h3>
+        <p>Structured reporting and business performance monitoring.</p>
+      </article>
+      <article class="glass card">
+        <div class="icon">💹</div>
+        <div class="project-label">FP&A</div>
+        <h3>Budgeting & Cost Analysis</h3>
+        <p>Learning budget planning, variance analysis and cost control.</p>
+      </article>
+      <article class="glass card">
+        <div class="icon">⚙️</div>
+        <div class="project-label">SAP</div>
+        <h3>SAP Learning</h3>
+        <p>Learning SAP reporting and finance-related processes.</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="updates">
+    <div class="glass updates">
+      <div class="eyebrow">STAY CONNECTED</div>
+      <h2 class="section-title">Get Updates</h2>
+      <p>
+        Subscribe to receive new project announcements, finance insights
+        and professional updates.
+      </p>
+
+      <!-- BREVO FORM:
+           Replace this placeholder with the official signup form
+           embed code generated inside your Brevo account. -->
+      <div class="embed-placeholder" id="brevo-form-slot">
+        Email subscription form will be connected after Brevo setup.
+      </div>
+
+      <button class="btn primary" id="enablePush">
+        🔔 Enable Website Notifications
+      </button>
+      <p style="font-size:12px;margin-top:15px">
+        You can choose whether to receive email or browser notifications.
+        You can unsubscribe at any time.
+      </p>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="eyebrow">SAY HELLO</div>
+    <h2 class="section-title">Contact Me</h2>
+    <div class="glass card">
+      <p>Interested in finance, analysis, collaboration and professional opportunities.</p>
+      <div class="actions">
+        <a class="btn primary" href="mailto:YOUR_EMAIL@example.com">Email Me</a>
+        <a class="btn secondary" href="https://www.linkedin.com/" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </div>
+  </section>
 </div>
-</section>
+</main>
 
 <footer>
-<p>© 2026 Amit Verma | Personal Portfolio</p>
-<p>Built with HTML & CSS</p>
+  <div class="container">
+    © <span id="year"></span> Amit Verma · Personal Portfolio
+    <p>Designed with HTML, CSS & JavaScript</p>
+  </div>
 </footer>
 
+<script>
+// Current year
+document.getElementById("year").textContent = new Date().getFullYear();
+
+// Theme switch
+const themeBtn = document.getElementById("themeBtn");
+const savedTheme = localStorage.getItem("amit-theme");
+
+if(savedTheme === "light") document.body.classList.add("light");
+themeBtn.textContent = document.body.classList.contains("light") ? "☾" : "☀";
+
+themeBtn.addEventListener("click", () => {
+  document.body.classList.toggle("light");
+  const light = document.body.classList.contains("light");
+  localStorage.setItem("amit-theme", light ? "light" : "dark");
+  themeBtn.textContent = light ? "☾" : "☀";
+});
+
+// Mobile navigation
+const menuBtn = document.getElementById("menuBtn");
+const navlinks = document.getElementById("navlinks");
+
+menuBtn.addEventListener("click", () => {
+  navlinks.classList.toggle("open");
+});
+
+navlinks.querySelectorAll("a").forEach(link => {
+  link.addEventListener("click", () => navlinks.classList.remove("open"));
+});
+
+// OneSignal setup
+// Replace this with your real OneSignal App ID after account setup.
+const ONESIGNAL_APP_ID = "PASTE_YOUR_ONESIGNAL_APP_ID_HERE";
+
+if(ONESIGNAL_APP_ID !== "PASTE_YOUR_ONESIGNAL_APP_ID_HERE") {
+  window.OneSignalDeferred = window.OneSignalDeferred || [];
+
+  OneSignalDeferred.push(async function(OneSignal) {
+    await OneSignal.init({
+      appId: ONESIGNAL_APP_ID
+    });
+
+    document.getElementById("enablePush").addEventListener("click", async () => {
+      await OneSignal.Notifications.requestPermission();
+    });
+  });
+} else {
+  document.getElementById("enablePush").addEventListener("click", () => {
+    alert("Website notifications will be activated after OneSignal setup.");
+  });
+}
+</script>
 </body>
 </html>
