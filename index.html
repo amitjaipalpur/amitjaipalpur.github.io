@@ -19,6 +19,139 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
+
+/* Premium Liquid Glass Contact Cards */
+
+.contact-section {
+  text-align: center;
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+  margin-top: 35px;
+}
+
+.contact-glass {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 35px 15px;
+  border-radius: 24px;
+  border: 1px solid var(--border);
+  background: linear-gradient(
+    135deg,
+    var(--surface2),
+    var(--surface)
+  );
+  backdrop-filter: blur(25px);
+  -webkit-backdrop-filter: blur(25px);
+  box-shadow: var(--shadow);
+  transition: transform .35s ease,
+              box-shadow .35s ease,
+              border-color .35s ease;
+}
+
+.contact-glass::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    120deg,
+    transparent 20%,
+    rgba(255,255,255,.16) 45%,
+    transparent 70%
+  );
+  transform: translateX(-120%);
+  transition: transform .7s ease;
+  pointer-events: none;
+}
+
+.contact-glass:hover::before {
+  transform: translateX(120%);
+}
+
+.contact-glass:hover {
+  transform: translateY(-9px) scale(1.025);
+  border-color: var(--accent);
+  box-shadow: 0 15px 45px rgba(54,200,242,.20);
+}
+
+.contact-icon {
+  width: 75px;
+  height: 75px;
+  display: grid;
+  place-items: center;
+  border-radius: 22px;
+  margin-bottom: 18px;
+  background: rgba(255,255,255,.08);
+  transition: transform .35s ease;
+}
+
+.contact-glass:hover .contact-icon {
+  transform: scale(1.12) rotate(-5deg);
+}
+
+.gmail-icon { color: #EA4335; }
+.instagram-icon { color: #E4405F; }
+.linkedin-icon { color: #0A66C2; }
+
+.contact-glass h3 {
+  color: var(--text);
+  margin-bottom: 4px;
+}
+
+.contact-glass p {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.contact-arrow {
+  position: absolute;
+  right: 18px;
+  top: 15px;
+  color: var(--accent);
+  font-size: 20px;
+}
+
+.contact-footer {
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: 30px;
+}
+
+@media(max-width:650px) {
+  .contact-grid {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+  .contact-glass {
+    flex-direction: row;
+    justify-content: flex-start;
+    text-align: left;
+    padding: 19px;
+    gap: 15px;
+  }
+  .contact-icon {
+    margin: 0;
+    width: 55px;
+    height: 55px;
+    flex-shrink: 0;
+  }
+  .contact-icon svg {
+    width: 30px;
+    height: 30px;
+  }
+  .contact-arrow {
+    right: 18px;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+}
+  
 :root {
   --bg:#081426;
   --surface:rgba(255,255,255,.075);
